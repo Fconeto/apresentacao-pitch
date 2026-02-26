@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Plan Hub - Video Pitch</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #1a1a1a;
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* Cores da marca */
+        :root {
+            --primary: #0066CC;
+            --secondary: #00AA66;
+            --accent: #FF8C00;
+            --text-dark: #333333;
+            --bg-light: #F8F9FA;
+        }
+
+        /* SLIDE 1 - Abertura */
+        .slide-1 {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.8), rgba(0, 170, 102, 0.6)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><pattern id="pattern" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse"><circle cx="100" cy="100" r="50" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="1200" height="800" fill="%23003d99"/><rect width="1200" height="800" fill="url(%23pattern)"/></svg>');
+            background-size: cover;
+            background-attachment: fixed;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .logo-large {
+            font-size: 120px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -2px;
+            text-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle-main {
+            font-size: 48px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            max-width: 800px;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* SLIDE 2 - Problema Mercado */
+        .slide-2 {
+            background: linear-gradient(to right, var(--bg-light) 50%, white 50%);
+            display: flex;
+        }
+
+        .split-left {
+            width: 100%;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .split-left img {
+            width: 50%;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 102, 204, 0.4);
+        }
+
+        .split-right {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+        }
+
+        .metric-large {
+            font-size: 96px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            animation: slideInRight 0.6s ease-out;
+        }
+
+        .metric-label {
+            font-size: 32px;
+            color: var(--text-dark);
+            margin-bottom: 40px;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .growth-icon {
+            font-size: 80px;
+            margin: 30px 0;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .growth-label {
+            font-size: 28px;
+            color: var(--secondary);
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* SLIDE 3 - Problema Dor */
+        .slide-3 {
+            display: flex;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('close-up-young-exhausted-unhappy-bearded-male-finance-manager-sitting-office-late-evening.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px;
+            overflow: hidden;
+        }
+
+        .slide-3 .background-blur {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: blur(8px) brightness(0.5);
+            z-index: -10;
+        }
+
+        .problem-title {
+            font-size: 84px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        .problem-subtitle {
+            font-size: 72px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 50px;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .problem-content {
+            font-size: 48px;
+            font-weight: 600;
+            color: var(--accent);
+            text-align: center;
+            margin-bottom: 50px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .floating-icons {
+            font-size: 60px;
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 900px;
+        }
+
+        .floating-icon {
+            animation: float 4s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        .floating-icon:nth-child(2) { animation-delay: 0.3s; }
+        .floating-icon:nth-child(3) { animation-delay: 0.6s; }
+        .floating-icon:nth-child(4) { animation-delay: 0.9s; }
+        .floating-icon:nth-child(5) { animation-delay: 1.2s; }
+
+        /* SLIDE 4 - Solução Apresentação */
+        .slide-4 {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            padding: 60px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .checkmark {
+            font-size: 80px;
+            margin-bottom: 30px;
+            animation: pulse 1s ease-out;
+        }
+
+        .solution-title {
+            font-size: 84px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        .solution-subtitle {
+            font-size: 42px;
+            font-weight: 600;
+            margin-bottom: 60px;
+            font-family: 'Montserrat', sans-serif;
+            opacity: 0.95;
+        }
+            /* prototipo figma.png */
+        .mockup-placeholder {
+            width: fit-content;
+            height: fit-content;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        .benefit-text {
+            font-size: 36px;
+            text-align: center;
+            max-width: 700px;
+        }
+
+        .benefit-highlight {
+            font-size: 48px;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* SLIDE 5 - Funcionalidades */
+        .slide-5 {
+            background: linear-gradient(135deg, var(--bg-light) 0%, white 100%);
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between  ;
+            gap: 0;
+            padding: 40px;
+            align-items: stretch;
+        }
+
+        .feature-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 40px;
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        .feature-card:nth-child(2) {
+            border-right: none;
+        }
+
+        .feature-card:nth-child(3) {
+            border-bottom: none;
+        }
+
+        .feature-card:nth-child(4) {
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .feature-icon {
+            font-size: 80px;
+            margin-bottom: 30px;
+        }
+
+        .feature-title {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+        }
+
+        .feature-desc {
+            font-size: 24px;
+            color: var(--text-dark);
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+
+        /* SLIDE 6 - Demo */
+        .slide-6 {
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .demo-label {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 24px;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            z-index: 10;
+        }
+
+        .demo-content {
+            width: 90%;
+            height: 85%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .demo-screen {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            align-items: center;
+            justify-items: center;
+            color: white;
+            font-size: 42px;
+            gap: 30px;
+        }
+
+        .screen-item {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* SLIDE 7 - Modelo de Negócio */
+        .slide-7 {
+            background: linear-gradient(to bottom, #f0f8ff 0%, #e8f4f8 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+        }
+
+        .model-title {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 60px;
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+        }
+
+        .plans-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .plan-card {
+            background: white;
+            padding: 50px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            animation: slideInUp 0.6s ease-out;
+            transition: transform 0.3s ease;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .plan-card.featured {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .plan-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .plan-name {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+            color: inherit;
+        }
+
+        .plan-desc {
+            font-size: 18px;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            color: inherit;
+            opacity: 0.9;
+        }
+
+        /* SLIDE 8 - Mercado */
+        .slide-8 {
+            background: linear-gradient(to right, #1e3c72 0%, #2a5298 100%);
+            display: flex;
+            gap: 0;
+        }
+
+        .market-left {
+            width: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* mapa do brasil população pet.jpg */
+        .market-map {
+            width: 80%;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 102, 204, 0.4);
+             animation: slideInLeft 0.6s ease-out;
+        }
+
+        .market-right {
+            width: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            color: white;
+        }
+
+        .market-number {
+            font-size: 72px;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        .market-label {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 50px;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.3;
+        }
+
+        .audience-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--accent);
+        }
+
+        .audience-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            font-size: 24px;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .audience-item {
+            animation: slideInRight 0.6s ease-out;
+        }
+
+        .audience-item:nth-child(2) { animation-delay: 0.1s; }
+        .audience-item:nth-child(3) { animation-delay: 0.2s; }
+        .audience-item:nth-child(4) { animation-delay: 0.3s; }
+
+        /* SLIDE 9 - Equipe */
+        .slide-9 {
+            background: linear-gradient(135deg, white 0%, var(--bg-light) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+        }
+
+        .team-title {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 60px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .team-member {
+            text-align: center;
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        .member-avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            margin: 0 auto 30px;
+            box-shadow: 0 15px 40px rgba(0, 102, 204, 0.2);
+            border: 4px solid white;
+        }
+
+        .member-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .member-role {
+            font-size: 16px;
+            color: var(--primary);
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 8px;
+        }
+
+        .member-background {
+            font-size: 14px;
+            color: #666;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .credentials {
+            font-size: 14px;
+            color: var(--text-dark);
+            opacity: 0.7;
+            margin-top: 50px;
+        }
+
+        /* SLIDE 10 - Maturidade */
+        .slide-10 {
+            background: linear-gradient(135deg, var(--primary) 0%, #003d99 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            color: white;
+        }
+
+        .maturity-content {
+            display: flex;
+            gap: 60px;
+            max-width: 1400px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .maturity-left {
+            flex: 2;
+        }
+
+        .maturity-right {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .maturity-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .maturity-item {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            animation: slideInLeft 0.6s ease-out;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .maturity-item:nth-child(2) { animation-delay: 0.1s; }
+        .maturity-item:nth-child(3) { animation-delay: 0.2s; }
+        .maturity-item:nth-child(4) { animation-delay: 0.3s; }
+
+        .checkmark-green {
+            font-size: 40px;
+            min-width: 50px;
+        }
+
+        .maturity-highlight {
+            font-size: 28px;
+            color: var(--accent);
+            margin-top: 40px;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.4;
+        }
+
+        .maturity-docs {
+            font-size: 14px;
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        /* SLIDE 11 - Uso do Recurso */
+        .slide-11 {
+            background: linear-gradient(135deg, var(--bg-light) 0%, white 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+        }
+
+        .resource-title {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 60px;
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .resource-card {
+            background: white;
+            padding: 50px 40px;
+            border-right: 2px solid #e0e0e0;
+            border-bottom: 2px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        .resource-card:nth-child(2) {
+            border-right: none;
+        }
+
+        .resource-card:nth-child(3) {
+            border-bottom: none;
+        }
+
+        .resource-card:nth-child(4) {
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .resource-icon {
+            font-size: 70px;
+            margin-bottom: 25px;
+        }
+
+        .resource-name {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+        }
+
+        .resource-desc {
+            font-size: 20px;
+            color: var(--text-dark);
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+
+        /* SLIDE 12 - Visão e Impacto */
+        .slide-12 {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px;
+            color: white;
+            text-align: center;
+        }
+
+        .vision-title {
+            font-size: 72px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.2;
+            animation: slideInDown 0.8s ease-out;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .vision-content {
+            font-size: 40px;
+            font-weight: 600;
+            margin-bottom: 50px;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.4;
+            max-width: 900px;
+            animation: slideInUp 0.8s ease-out;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .vision-highlight {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--accent);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .vision-checks {
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 30px;
+            letter-spacing: 2px;
+            animation: slideInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        /* SLIDE 13 - Encerramento */
+        .slide-13 {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            color: white;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .closing-logo {
+            font-size: 100px;
+            margin-bottom: 40px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        .closing-title {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 60px;
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        .closing-content {
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .contact-item {
+            font-size: 28px;
+            font-weight: 600;
+            margin: 15px 0;
+            font-family: 'Montserrat', sans-serif;
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        .contact-item:nth-child(1) { animation-delay: 0.1s; }
+        .contact-item:nth-child(2) { animation-delay: 0.2s; }
+        .contact-item:nth-child(3) { animation-delay: 0.3s; }
+
+        .closing-thanks {
+            font-size: 54px;
+            font-weight: 800;
+            margin-top: 60px;
+            font-family: 'Montserrat', sans-serif;
+            animation: pulse 1.5s ease-in-out 0.5s both;
+        }
+
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.7;
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Controles */
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        button {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 102, 204, 0.4);
+        }
+
+        button:hover {
+            background: var(--secondary);
+            transform: scale(1.1);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 20px;
+            border-radius: 20px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- SLIDE 1 - Abertura -->
+        <div class="slide slide-1 active">
+            <div class="logo-large">🐾 PET PLAN HUB</div>
+            <div class="subtitle-main">A plataforma SaaS para planos de saúde pet</div>
+        </div>
+
+        <!-- SLIDE 2 - Problema Mercado -->
+        <div class="slide slide-2">
+            <div class="split-left">
+                <img src="close-up-veterinarian-taking-care-dog.jpg" alt="Pet Icon">
+            </div>
+            <div class="split-right">
+                <div class="metric-large">R$ 60 BI</div>
+                <div class="metric-label">Mercado Pet Brasileiro</div>
+                <div class="growth-icon">📈</div>
+                <div class="growth-label">CRESCIMENTO ACELERADO</div>
+                <div style="font-size: 20px; margin-top: 20px; color: #666;">Planos de Saúde Pet</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3 - Problema Dor -->
+        <div class="slide slide-3">
+            <div class="problem-title">❌ NÃO EXISTE</div>
+            <div class="problem-subtitle">TECNOLOGIA PRONTA</div>
+            <div class="problem-content">Custo e complexidade INVIABILIZAM o negócio</div>
+            <div class="floating-icons">
+                <div class="floating-icon">💻</div>
+                <div class="floating-icon">📊</div>
+                <div class="floating-icon">⚖️</div>
+                <div class="floating-icon">💰</div>
+                <div class="floating-icon">👨‍💻</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4 - Solução Apresentação -->
+        <div class="slide slide-4">
+            <div class="checkmark">✅</div>
+            <div class="solution-title">PET PLAN HUB</div>
+            <div class="solution-subtitle">Software como Serviço (SaaS)</div>
+            <div class="mockup-placeholder">
+                <img src="prototipo figma.png" alt="Mockup Interface" style="width: 400px; height: auto;">
+            </div>
+            <div class="benefit-text">
+                Lance seu plano de saúde pet em <span class="benefit-highlight">SEMANAS</span>, não MESES
+            </div>
+        </div>
+
+        <!-- SLIDE 5 - Funcionalidades -->
+        <div class="slide slide-5">
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <div class="feature-title">GESTÃO COMPLETA</div>
+                <div class="feature-desc">Tutores, Animais e Planos</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏥</div>
+                <div class="feature-title">PORTAL CREDENCIADO</div>
+                <div class="feature-desc">Autorizações em Segundos</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <div class="feature-title">FATURAMENTO</div>
+                <div class="feature-desc">Automático e Integrado</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏢</div>
+                <div class="feature-title">MULTI-TENANT</div>
+                <div class="feature-desc">Múltiplas Operadoras</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6 - Demo Interface -->
+         <!-- cadastro de animal.png -->
+          <!-- atualização de fatura.png -->
+           <!-- cadastro de prestador.png -->
+            <!-- Procedimentos.png -->
+        <div class="slide slide-6">
+            <div class="demo-label">DEMONSTRAÇÃO | Interface real do sistema</div>
+            <div class="demo-content">
+                <div class="demo-screen">
+                    <img src="cadastro de animal.png" alt="Cadastro de Animal" style="width: 60%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);">
+                    <img src="atualização de fatura.png" alt="Atualização de Fatura" style="width: 60%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);">
+                    <img src="cadastro de prestador.png" alt="Cadastro de Prestador" style="width: 60%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);">
+                    <img src="Procedimentos.png" alt="Procedimentos" style="width: 60%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);">
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7 - Modelo de Negócio -->
+        <div class="slide slide-7">
+            <div class="model-title">ASSINATURA MENSAL ESCALONADA</div>
+            <div class="plans-container">
+                <div class="plan-card">
+                    <div class="plan-icon">💼</div>
+                    <div class="plan-name">BÁSICO</div>
+                    <div class="plan-desc">Micro e Pequenos Empreendedores</div>
+                </div>
+                <div class="plan-card featured">
+                    <div class="plan-icon">🚀</div>
+                    <div class="plan-name">PROFISSIONAL</div>
+                    <div class="plan-desc">Clínicas e Petshops Médios</div>
+                </div>
+                <div class="plan-card">
+                    <div class="plan-icon">🏆</div>
+                    <div class="plan-name">ENTERPRISE</div>
+                    <div class="plan-desc">Redes e Franquias</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8 - Mercado -->
+        <div class="slide slide-8">
+            <div class="market-left">
+                <img class="market-map" src="mapa do brasil população pet.jpg" alt="Mapa do Brasil com População de Animais Domésticos">
+            </div>
+            <div class="market-right">
+                <div class="market-number">160 MILHÕES</div>
+                <div class="market-label">de animais domésticos no Brasil</div>
+                <div class="audience-title">🎯 NOSSO PÚBLICO:</div>
+                <div class="audience-list">
+                    <div class="audience-item">🏥 Clínicas Veterinárias</div>
+                    <div class="audience-item">🐾 Petshops</div>
+                    <div class="audience-item">🏢 Redes e Franquias</div>
+                    <div class="audience-item">👔 Empreendedores Pet</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9 - Equipe -->
+        <div class="slide slide-9">
+            <div class="team-title">XOTECODE</div>
+            <div class="team-members">
+                <div class="team-member">
+                    <!-- Image completely filling the DIV space -->
+                    <img class="member-avatar" src="Pedro.jpeg" alt="Foto de Pedro Lucas Linhares Paiva">
+                    <div class="member-name">Pedro Lucas Linhares Paiva</div>
+                    <div class="member-role">CEO & Fundador</div>
+                </div>
+                <div class="team-member">
+                    <img class="member-avatar" src="Neto.png" alt="Foto de Francisco Linhares da Silva Neto">
+                    <div class="member-name">Francisco Linhares da Silva Neto</div>
+                    <div class="member-role">Arquiteto de Software e DevOps</div>
+                </div>
+                <div class="team-member">
+                    <img class="member-avatar" src="Natan.jpeg" alt="Foto de Natan">
+                    <div class="member-name">Victor Natan Amorim Sales</div>
+                    <div class="member-role">Desenvolvedor Full Stack</div>
+                </div>
+                <div class="team-member">
+                    <img class="member-avatar" src="Caua.jpeg" alt="Foto de Cauã Farias de Oliveira">
+                    <div class="member-name">Cauã Farias de Oliveira</div>
+                    <div class="member-role">UI/UX</div>
+                </div>
+                <div class="team-member">
+                    <img class="member-avatar" src="Carlly.jpeg" alt="Foto de Francisco Cárlly Soares Sampaio">
+                    <div class="member-name">Francisco Cárlly Soares Sampaio</div>
+                    <div class="member-role">QA/Suporte</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10 - Maturidade -->
+        <div class="slide slide-10">
+            <div class="maturity-content">
+                <div class="maturity-left">
+                    <div class="maturity-title">PROJETO MADURO E ESTRUTURADO</div>
+                    <div class="maturity-item">
+                        <div class="checkmark-green">✅</div>
+                        <div><strong>ERS Completa</strong> (40+ requisitos funcionais)</div>
+                    </div>
+                    <div class="maturity-item">
+                        <div class="checkmark-green">✅</div>
+                        <div><strong>Arquitetura Definida</strong> (Stack + Infraestrutura)</div>
+                    </div>
+                    <div class="maturity-item">
+                        <div class="checkmark-green">✅</div>
+                        <div><strong>Cronograma 12 meses</strong> (Estruturado e realista)</div>
+                    </div>
+                    <div class="maturity-item">
+                        <div class="checkmark-green">✅</div>
+                        <div><strong>Cliente Piloto Confirmado</strong> (Testes reais)</div>
+                    </div>
+                    <div class="maturity-highlight">NÃO É UMA IDEIA<br>É UM PROJETO PRONTO PARA DESENVOLVER</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11 - Uso do Recurso -->
+        <div class="slide slide-11">
+            <div class="resource-title">APLICAÇÃO DO RECURSO CENTELHA</div>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">☁️</div>
+                    <div class="resource-name">INFRAESTRUTURA</div>
+                    <div class="resource-desc">Cloud • Servidores • Ferramentas</div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">👨‍⚖️</div>
+                    <div class="resource-name">CONSULTORIAS</div>
+                    <div class="resource-desc">Técnica • Jurídica • LGPD</div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">💻</div>
+                    <div class="resource-name">DESENVOLVIMENTO</div>
+                    <div class="resource-desc">Backend • Frontend • APIs</div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">🧪</div>
+                    <div class="resource-name">PILOTO REAL</div>
+                    <div class="resource-desc">Cliente • Validação • Ajustes</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 12 - Visão e Impacto -->
+        <div class="slide slide-12">
+            <div class="vision-title">
+                DEMOCRATIZANDO O ACESSO À TECNOLOGIA DE PLANOS DE SAÚDE PET
+            </div>
+            <div class="vision-content">
+                Qualquer empreendedor em qualquer cidade do Brasil
+            </div>
+            <div class="vision-checks">
+                ✓ Profissional  •  ✓ Seguro  •  ✓ Escalável
+            </div>
+        </div>
+
+        <!-- SLIDE 13 - Encerramento -->
+        <div class="slide slide-13">
+            <div class="closing-logo">🐾 PET PLAN HUB</div>
+            <div class="closing-title">A OPORTUNIDADE ESTÁ AQUI.</div>
+            <div class="closing-content">
+                <div class="contact-item">📧 xotecode@gmail.com</div>
+                <div class="contact-item">🌐 www.xotecode.com.br</div>
+                <div class="contact-item">📱 +55 (88) 99606-3098</div>
+            </div>
+            <div class="closing-thanks">OBRIGADO!</div>
+        </div>
+    </div>
+
+    <!-- Controles -->
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">13</span>
+    </div>
+    <div class="controls">
+        <button id="prev-btn" onclick="previousSlide()">❮</button>
+        <button id="next-btn" onclick="nextSlide()">❯</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 13;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            
+            if (n > totalSlides) {
+                currentSlide = totalSlides;
+            }
+            if (n < 1) {
+                currentSlide = 1;
+            }
+
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+
+            document.getElementById('current-slide').textContent = currentSlide;
+        }
+
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+
+        function previousSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+
+        // Controle via teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+            if (e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            }
+        });
+
+        // Inicializar
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
